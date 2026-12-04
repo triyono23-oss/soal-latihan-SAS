@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latihan Soal Kimia X – Metode Ilmiah &amp; Struktur Atom</title>
+<style>
+:root{--bg:#e8eeee;--card:#fff;--ink:#16302f;--mut:#5a7270;--line:#cfdcdb;--pri:#0f766e;--priT:#fff;--ok:#16794a;--okb:#dff3e8;--no:#b3261e;--nob:#fbe3e1;--sel:#d8f0ee;--head:#0f3d3a;--headT:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1414;--card:#13201f;--ink:#e3efee;--mut:#93aeab;--line:#2a3f3d;--pri:#2fb5a8;--priT:#06201e;--ok:#56d38f;--okb:#12382a;--no:#ff8a80;--nob:#3d1b19;--sel:#173b38;--head:#0a2523;--headT:#e3efee;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink)}
+#wrap{position:relative;width:100%;height:100%}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:var(--card);display:flex;flex-direction:column;overflow:hidden;border-radius:10px;box-shadow:0 6px 30px rgba(0,0,0,.18)}
+header{height:52px;background:var(--head);color:var(--headT);display:flex;align-items:center;padding:0 24px;gap:18px;flex:none}
+header b{font-size:17px;letter-spacing:.2px}
+#dots{display:flex;gap:6px;flex:1;justify-content:center}
+#dots i{width:30px;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+#dots i.cur{background:#fff}#dots i.ok{background:#56d38f}#dots i.bad{background:#ff8a80}#dots i.part{background:#ffd166}
+#sc{font-size:15px;min-width:110px;text-align:right}
+main{flex:1;display:flex;min-height:0}
+#L{width:500px;padding:20px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pri);border:1.5px solid var(--pri);border-radius:20px;padding:2px 12px;align-self:flex-start}
+#st{font-size:17px;line-height:1.45}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+th{background:var(--sel);font-weight:700}
+#R{flex:1;padding:18px 24px;display:flex;flex-direction:column;gap:9px;min-width:0}
+#q{font-size:18px;font-weight:700;line-height:1.35}
+#hint{font-size:13.5px;color:var(--mut)}
+.o{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;flex:1}
+.o:hover{border-color:var(--pri)}
+.o .k{flex:none;width:28px;height:28px;border-radius:7px;border:2px solid var(--mut);display:grid;place-items:center;font-weight:700;font-size:14px}
+.o.s{background:var(--sel);border-color:var(--pri)}.o.s .k{background:var(--pri);border-color:var(--pri);color:var(--priT)}
+.o.ok{background:var(--okb);border-color:var(--ok)}.o.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.o.no{background:var(--nob);border-color:var(--no)}.o.no .k{background:var(--no);border-color:var(--no);color:#fff}
+.o.miss{border-style:dashed;border-color:var(--ok);background:var(--okb)}
+.o:disabled{cursor:default}
+footer{height:112px;flex:none;border-top:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 24px}
+#fb{flex:1;font-size:15px;line-height:1.4;color:var(--ink)}
+#fb strong{display:block;font-size:16px;margin-bottom:2px}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px;padding:12px 26px;background:var(--pri);color:var(--priT);cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.g{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+#ov{position:absolute;inset:0;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:0 140px;z-index:5}
+#ov h1{margin:0;font-size:40px;color:var(--pri)}
+#ov p{margin:0;font-size:19px;line-height:1.5;color:var(--mut)}
+#ov .big{font-size:76px;font-weight:800;color:var(--ink)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<header><b>Latihan Kimia Kelas X</b><div id="dots"></div><div id="sc">Skor 0</div></header>
+<main>
+<section id="L"><span class="tag" id="tp"></span><div id="st"></div><div id="tb"></div></section>
+<section id="R"><div id="q"></div><div id="hint">Pilih <b>lebih dari satu</b> jawaban yang benar.</div><div id="os" style="display:flex;flex-direction:column;gap:8px;flex:1"></div></section>
+</main>
+<footer><div id="fb"></div><button class="btn g hide" id="bk">Ulangi</button><button class="btn" id="ck" disabled>Periksa</button></footer>
+<div id="ov"></div>
+</div></div>
+<script>
+const Q=[
+{t:"Metode Ilmiah",s:"Seorang siswa menguji pengaruh konsentrasi cuka terhadap volume gas CO<sub>2</sub> yang terbentuk dari soda kue. Setiap percobaan memakai 2 g soda kue dan 50 mL larutan cuka pada suhu ruang.",tb:[["Konsentrasi cuka (%)","Volume CO<sub>2</sub> (mL)"],["1","10"],["2","19"],["3","31"],["4","40"]],q:"Pernyataan yang benar tentang variabel penelitian adalah ….",o:["Konsentrasi cuka merupakan variabel bebas karena sengaja diubah peneliti.","Volume CO<sub>2</sub> merupakan variabel terikat karena nilainya bergantung pada perlakuan.","Massa soda kue, volume cuka, dan suhu merupakan variabel kontrol.","Suhu merupakan variabel terikat karena diukur saat reaksi berlangsung.","Volume CO<sub>2</sub> merupakan variabel bebas karena data berubah di setiap percobaan."],a:[0,1,2],e:"Yang sengaja diubah = variabel bebas (konsentrasi), yang diukur = terikat (volume CO₂), yang dijaga sama = kontrol (massa soda kue, volume cuka, suhu)."},
+{t:"Metode Ilmiah",s:"Siswa menduga suhu memengaruhi kecepatan reaksi pita magnesium dengan HCl. Ia memakai pita Mg 2 cm (identik) dan 50 mL HCl 1 M pada tiap gelas, lalu mencatat waktu hingga pita habis.",tb:[["Suhu HCl (°C)","20","30","40","50"],["Waktu Mg habis (detik)","96","60","38","24"]],q:"Analisis yang sesuai dengan rancangan dan data tersebut adalah ….",o:["Rumusan masalah: “Bagaimana pengaruh suhu HCl terhadap waktu habisnya pita Mg?”","Hipotesis: “Semakin tinggi suhu HCl, semakin singkat waktu pita Mg habis bereaksi.”","“Pita Mg bereaksi dengan HCl” sudah cukup sebagai hipotesis.","Panjang pita Mg, volume HCl, dan konsentrasi HCl merupakan variabel kontrol.","Waktu Mg habis merupakan variabel bebas karena dicatat di akhir."],a:[0,1,3],e:"Hipotesis harus memuat hubungan antarvariabel (suhu → waktu). Pernyataan fakta saja bukan hipotesis; waktu habis adalah variabel terikat."},
+{t:"Metode Ilmiah",s:"Tiga siswa merancang percobaan untuk mengetahui pengaruh <b>konsentrasi HCl</b> terhadap laju reaksi logam seng (Zn).",tb:[["Siswa","Zn (2 g)","HCl","Suhu"],["1","Serbuk vs keping","1 M vs 2 M, 50 mL","27 °C"],["2","Serbuk (keduanya)","1 M vs 2 M, 50 mL","27 °C"],["3","Keping (keduanya)","1 M 50 mL vs 2 M 100 mL","27 °C"]],q:"Pernyataan yang benar tentang ketiga rancangan adalah ….",o:["Rancangan siswa 1 tidak valid karena bentuk Zn dan konsentrasi HCl berbeda sekaligus.","Rancangan siswa 2 valid karena hanya konsentrasi HCl yang berbeda.","Rancangan siswa 3 valid karena konsentrasi HCl sudah berbeda.","Pada rancangan siswa 2, bentuk Zn, volume HCl, dan suhu berperan sebagai variabel kontrol.","Pada rancangan siswa 3, volume HCl menjadi variabel bebas."],a:[0,1,3],e:"Rancangan valid bila hanya satu variabel yang diubah. Pada siswa 3 volume HCl ikut berbeda (tidak terkendali), sehingga pengaruh konsentrasi tidak pasti."},
+{t:"Metode Ilmiah",s:"Siswa mengukur aktivitas enzim katalase dari hati ayam. Tiap tabung berisi 5 mL H<sub>2</sub>O<sub>2</sub> 3% dan 1 g hati ayam yang dicincang. Volume gas O<sub>2</sub> diukur selama 1 menit.",tb:[["Suhu (°C)","10","25","37","50","70"],["Volume O<sub>2</sub> (mL)","8","20","34","15","2"]],q:"Simpulan atau dugaan yang didukung data adalah ….",o:["Dari data ini, aktivitas tertinggi terjadi pada suhu 37 °C.","Hubungan suhu dan volume O<sub>2</sub> tidak linear: naik lalu turun.","Semakin tinggi suhu, volume O<sub>2</sub> selalu semakin besar.","Penurunan pada 50 °C dan 70 °C dapat diduga karena enzim rusak (terdenaturasi), perlu diuji lebih lanjut.","Data membuktikan 37 °C adalah suhu optimum yang tepat."],a:[0,1,3],e:"Suhu optimum hanya dapat diperkirakan di antara 25–50 °C; untuk memastikannya perlu data pada suhu lebih rapat."},
+{t:"Metode Ilmiah",s:"Sebanyak 50 mL HCl 1 M direaksikan dengan CaCO<sub>3</sub> berbagai massa. Volume gas CO<sub>2</sub> diukur pada kondisi yang sama (1 mol gas = 24 L). Reaksi: CaCO<sub>3</sub> + 2HCl → CaCl<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub> (M<sub>r</sub> CaCO<sub>3</sub> = 100).",tb:[["Massa CaCO<sub>3</sub> (g)","0,5","1","2","3","4"],["Volume CO<sub>2</sub> (mL)","120","240","480","600","600"]],q:"Analisis yang benar berdasarkan data adalah ….",o:["Massa CaCO<sub>3</sub> merupakan variabel bebas dan volume CO<sub>2</sub> variabel terikat.","Pada 0,5–2 g, volume CO<sub>2</sub> sebanding dengan massa CaCO<sub>3</sub>.","Pada 3 g dan 4 g volume sama karena HCl habis lebih dulu (pereaksi pembatas).","Volume sama pada 3 g dan 4 g karena massa CaCO<sub>3</sub> tidak berpengaruh.","Jika HCl dilipatgandakan menjadi 100 mL, volume maksimum tetap 600 mL."],a:[0,1,2],e:"50 mmol HCl hanya dapat bereaksi dengan 25 mmol (2,5 g) CaCO₃ → maksimum 600 mL CO₂. Menambah HCl akan menaikkan volume maksimum."},
+{t:"Struktur Atom",s:"Data lima spesies (huruf A–E bukan lambang unsur sebenarnya):",tb:[["Spesies","Proton","Neutron","Elektron"],["A","11","12","10"],["B","12","12","12"],["C","10","12","10"],["D","9","10","10"],["E","11","13","11"]],q:"Pernyataan yang benar berdasarkan data adalah ….",o:["A dan E merupakan isotop.","B dan E merupakan isobar.","A, C, dan D memiliki jumlah elektron yang sama.","D bermuatan positif karena elektronnya lebih banyak daripada protonnya.","A dan B bukan isoton karena nomor atomnya berbeda."],a:[0,1,2],e:"A dan E: p = 11 (isotop). B dan E: nomor massa 24 (isobar). D: e > p → ion negatif. A, B, C sama-sama 12 neutron → isoton."},
+{t:"Struktur Atom",s:"Perhatikan lima spesies berikut:<br><div style='font-size:22px;margin-top:8px'><sup>31</sup><sub>15</sub>P<sup>3−</sup>, <sup>40</sup><sub>20</sub>Ca<sup>2+</sup>, <sup>39</sup><sub>19</sub>K<sup>+</sup>, <sup>35</sup><sub>17</sub>Cl<sup>−</sup>, <sup>40</sup><sub>18</sub>Ar</div>",tb:null,q:"Pernyataan yang benar tentang spesies tersebut adalah ….",o:["Kelimanya isoelektron karena sama-sama memiliki 18 elektron.","Ca dan Ar merupakan isobar karena nomor massanya sama (40).","Ca dan K merupakan isoton karena sama-sama memiliki 20 neutron.","Cl<sup>−</sup> dan Ar merupakan isotop karena jumlah elektronnya sama.","P<sup>3−</sup> memiliki 15 elektron karena nomor atomnya 15."],a:[0,1,2],e:"Neutron: P = 16, Ca = 20, K = 20, Cl = 18, Ar = 22. Isotop ditentukan oleh nomor atom (proton) yang sama, bukan elektron."},
+{t:"Struktur Atom",s:"Magnesium di alam terdiri atas tiga isotop. Data spektrometer massa:",tb:[["Isotop","Massa atom relatif","Kelimpahan (%)"],["<sup>24</sup>Mg","23,99","78,99"],["<sup>25</sup>Mg","24,99","10,00"],["<sup>26</sup>Mg","25,98","11,01"]],q:"Pernyataan yang benar berdasarkan data tersebut adalah ….",o:["Ketiga isotop memiliki 12 proton, dengan neutron berturut-turut 12, 13, dan 14.","A<sub>r</sub> rata-rata Mg ≈ 24,31.","A<sub>r</sub> Mg mendekati 24 karena <sup>24</sup>Mg paling melimpah.","A<sub>r</sub> Mg adalah 25 karena rata-rata dari 24, 25, dan 26.","<sup>26</sup>Mg memiliki 26 neutron."],a:[0,1,2],e:"Ar = Σ(massa × kelimpahan) = 18,95 + 2,50 + 2,86 ≈ 24,31 (rata-rata terbobot, bukan rata-rata biasa). Neutron = nomor massa − 12."},
+{t:"Struktur Atom",s:"Dalam percobaan hamburan sinar alfa pada lempeng emas tipis, dari tiap 10.000 partikel alfa diperoleh pengamatan berikut:",tb:[["Pengamatan","Jumlah"],["Menembus lurus (hampir tanpa belokan)","9.990"],["Dibelokkan dengan sudut besar","9"],["Dipantulkan kembali (> 90°)","1"]],q:"Analisis yang benar berdasarkan data tersebut adalah ….",o:["Sebagian besar volume atom berupa ruang kosong.","Inti atom bermuatan positif, sangat kecil, dan bermassa besar.","Pemantulan balik terjadi karena elektron bermassa lebih besar daripada partikel alfa.","Model atom Thomson (bola bermuatan positif homogen) tidak dapat menjelaskan partikel yang terpantul.","Percobaan membuktikan elektron mengorbit pada tingkat energi tertentu."],a:[0,1,3],e:"Hampir semua partikel lurus → ruang kosong; sangat sedikit dipantulkan → inti kecil, padat, positif. Tingkat energi elektron adalah model Bohr, bukan hasil percobaan ini."},
+{t:"Struktur Atom",s:"Sebuah ion Y<sup>3+</sup> diketahui memiliki 10 elektron dan 14 neutron. Sifat partikel dasar atom: proton (massa 1, muatan +1), neutron (massa 1, muatan 0), elektron (massa 1/1836, muatan −1).",tb:null,q:"Pernyataan yang benar tentang Y adalah ….",o:["Nomor atom Y adalah 13.","Nomor massa Y adalah 27.","Ion Y<sup>3+</sup> terbentuk ketika atom netral Y melepas 3 elektron.","Ion Y<sup>3+</sup> memiliki 10 proton.","Massa Y<sup>3+</sup> jauh lebih kecil daripada atom Y netral karena kehilangan 3 elektron."],a:[0,1,2],e:"Proton = elektron + muatan = 10 + 3 = 13; nomor massa = 13 + 14 = 27. Massa elektron sangat kecil sehingga massa ion ≈ massa atom netral."}
+];
+const L="ABCDE";let i=0,sel=new Set(),done=false,res=[],pts=[];
+const $=id=>document.getElementById(id);
+function fit(){const w=$('wrap'),s=Math.min(w.clientWidth/1280,w.clientHeight/720);$('stage').style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+function dots(){$('dots').innerHTML=Q.map((_,k)=>'<i class="'+(k===i&&!done?'cur ':'')+(res[k]||'')+'"></i>').join('')}
+function show(){const q=Q[i];done=false;sel=new Set();
+$('tp').textContent='Soal '+(i+1)+' / '+Q.length+' · '+q.t;$('st').innerHTML=q.s;
+$('tb').innerHTML=q.tb?'<table>'+q.tb.map((r,k)=>'<tr>'+r.map(c=>k?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>':'';
+$('q').innerHTML=q.q;
+$('os').innerHTML=q.o.map((o,k)=>'<button class="o" data-k="'+k+'"><span class="k">'+L[k]+'</span><span>'+o+'</span></button>').join('');
+document.querySelectorAll('.o').forEach(b=>b.onclick=()=>{if(done)return;const k=+b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('s');$('ck').disabled=!sel.size});
+$('fb').innerHTML='<span style="color:var(--mut)">Pilih jawaban lalu tekan <b>Periksa</b>.</span>';
+$('ck').textContent='Periksa';$('ck').disabled=true;$('bk').classList.add('hide');dots();sc()}
+function sc(){const t=pts.reduce((a,b)=>a+b,0);$('sc').textContent='Skor '+Math.round(t*10)/10+' / '+Q.length}
+function check(){const q=Q[i];done=true;let r=0,w=0;
+document.querySelectorAll('.o').forEach(b=>{const k=+b.dataset.k,c=q.a.includes(k),s=sel.has(k);b.disabled=true;b.classList.remove('s');
+if(s&&c){b.classList.add('ok');r++}else if(s){b.classList.add('no');w++}else if(c)b.classList.add('miss')});
+const p=Math.max(0,r-w)/q.a.length;pts[i]=p;res[i]=p===1?'ok':p>0?'part':'bad';
+const h=p===1?'✔ Tepat sekali!':p>0?'◐ Sebagian benar':'✘ Belum tepat';
+$('fb').innerHTML='<strong style="color:'+(p===1?'var(--ok)':p>0?'var(--pri)':'var(--no)')+'">'+h+' (kunci: '+q.a.map(k=>L[k]).join(', ')+')</strong>'+q.e;
+$('ck').textContent=i<Q.length-1?'Lanjut ▶':'Lihat Hasil';dots();sc()}
+$('ck').onclick=()=>{if(!done)return check();if(i<Q.length-1){i++;show()}else end()};
+function start(){$('ov').classList.remove('hide');$('ov').innerHTML='<h1>Latihan Soal Kimia Kelas X</h1><p>Metode Ilmiah &amp; Variabel Penelitian · Partikel Atom, Isotop, Isoton, Isobar<br>10 soal pilihan ganda kompleks (lebih dari satu jawaban benar) berbasis data, level analisis (C4).</p><button class="btn" id="go">Mulai</button>';$('go').onclick=()=>{$('ov').classList.add('hide');i=0;res=[];pts=[];show()}}
+function end(){const t=pts.reduce((a,b)=>a+b,0),n=Math.round(t/Q.length*100);$('ov').classList.remove('hide');
+$('ov').innerHTML='<h1>Selesai!</h1><div class="big">'+n+'</div><p>Skor '+Math.round(t*10)/10+' dari '+Q.length+'. '+(n>=80?'Pemahamanmu sudah sangat baik.':n>=60?'Cukup baik — ulas kembali soal yang belum tepat.':'Pelajari lagi pengendalian variabel dan hubungan isotop–isoton–isobar.')+'</p><button class="btn" id="go">Ulangi Latihan</button>';$('go').onclick=start}
+start();
+</script>
+</body>
+</html>
